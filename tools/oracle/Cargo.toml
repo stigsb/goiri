@@ -1,0 +1,13 @@
+[package]
+name = "oracle"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Reference output from oxiri, the crate goiri ports"
+
+# Exact pin: the version goiri ports. Change only together with the port.
+[dependencies]
+oxiri = "=0.2.11"
+serde_json = "1"
+
+[workspace]

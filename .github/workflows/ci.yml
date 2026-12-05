@@ -14,3 +14,15 @@ jobs:
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go test -race ./...
+      - run: go test -run '^$' -fuzz FuzzResolve -fuzztime 30s .
+  # The committed oracle results must be exactly what oxiri 0.2.11 produces.
+  golden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      # Compare decompressed content: gzip output can vary between versions.
+      - run: |
+          zcat testdata/oracle.jsonl.gz | sha256sum > /tmp/before
+          tools/oracle/gen-golden.sh
+          zcat testdata/oracle.jsonl.gz | sha256sum | diff /tmp/before -

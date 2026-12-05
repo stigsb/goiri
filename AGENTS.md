@@ -11,6 +11,9 @@ https://github.com/oxigraph/oxiri at the matching tag.
   in a comment that starts with `// divergence:`.
 - Parity is the acceptance test: every case in upstream `tests/lib.rs` becomes
   a Go table test with the same input and expected result.
+- Generated or derived files: `upstream_cases_test.go` (from
+  `internal/gen/upstream_tests.py`) and `testdata/oracle.jsonl.gz` (from
+  `tools/oracle/gen-golden.sh`). Never edit them by hand.
 - No dependencies outside the standard library.
 - Package name is `iri`, module path `github.com/stigsb/goiri`.
 - `gofmt`, `go vet` and `go test -race ./...` must pass (see CI).
