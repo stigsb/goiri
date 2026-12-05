@@ -6,12 +6,19 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # Keep absolute checkout paths out of build outputs, so build cache
+      # entries don't depend on where the repository is checked out.
+      GOFLAGS: -trimpath
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+          # goiri has no go.sum (no dependencies); key the cache on go.mod.
+          cache-dependency-path: go.mod
       - run: test -z "$(gofmt -l .)"
+      - run: go build ./...
       - run: go vet ./...
       - run: go test -race ./...
       - run: go test -run '^$' -fuzz FuzzResolve -fuzztime 30s .
