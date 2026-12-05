@@ -16,4 +16,6 @@ https://github.com/oxigraph/oxiri at the matching tag.
   `tools/oracle/gen-golden.sh`). Never edit them by hand.
 - No dependencies outside the standard library.
 - Package name is `iri`, module path `github.com/stigsb/goiri`.
-- `gofmt`, `go vet` and `go test -race ./...` must pass (see CI).
+- `gofmt`, `go build`, `go vet` and `go test -race ./...` must pass (see CI).
+  CI sets `GOFLAGS=-trimpath`; use it locally too to share build cache
+  entries across checkouts.
